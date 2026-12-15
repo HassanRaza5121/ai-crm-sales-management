@@ -13,3 +13,15 @@
 | 9 | Timeline compressed to 7 phases because of the deadline | Fewer, larger phases; optional features skipped |
 
 Further decisions (ownership error codes, stage rules, AI privacy fields) are added here as they are made.
+
+## Phase 1 decisions
+| # | Decision | Reason |
+|---|----------|--------|
+| 10 | Prisma pinned to v6 | Stable, widely documented version |
+| 11 | bcryptjs instead of bcrypt | Pure JavaScript, no native build problems on Windows |
+| 12 | All routes protected by default, `@Public()` opens a route | Safer than locking each route by hand |
+| 13 | JWT guard reloads the user from the database | A deactivated user is blocked immediately |
+| 14 | Logout is client-side (the client discards the token) | JWTs are stateless; the endpoint only confirms logout |
+| 15 | Integration tests run against the local dev database using seeded users | Faster to set up under the deadline; a separate test database is a future improvement |
+| 16 | `wonAt` field on deals | Dashboard won-value date filter uses the date a deal moved to Won |
+| 17 | Notification table skipped | The chosen automation creates tasks, and notifications are optional |
