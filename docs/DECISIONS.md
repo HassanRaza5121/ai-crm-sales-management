@@ -25,3 +25,14 @@ Further decisions (ownership error codes, stage rules, AI privacy fields) are ad
 | 15 | Integration tests run against the local dev database using seeded users | Faster to set up under the deadline; a separate test database is a future improvement |
 | 16 | `wonAt` field on deals | Dashboard won-value date filter uses the date a deal moved to Won |
 | 17 | Notification table skipped | The chosen automation creates tasks, and notifications are optional |
+
+## Phase 2 decisions
+| # | Decision | Reason |
+|---|----------|--------|
+| 18 | A rep opening another rep's lead gets 404, not 403 | Does not reveal that the lead exists |
+| 19 | Only admins can set or change a lead's owner; a rep trying gets 403 | Assignment is an admin task per the brief |
+| 20 | Rep sees companies and contacts linked to their own leads or deals | Related-records rule; reps can create companies and contacts, which become visible once linked to their lead |
+| 21 | Only admins can archive companies and contacts | Avoids a rep hiding records shared with others |
+| 22 | Archive is a soft delete (`archivedAt`), archived records are hidden everywhere | Keeps history; brief allows archive or delete |
+| 23 | Access rules live in `common/access/access-rules.ts` as pure functions | Easy to unit test and reuse for deals and tasks |
+| 24 | Unknown or protected fields in request bodies are rejected with 400 | Blocks mass assignment (global whitelist + forbidNonWhitelisted) |
